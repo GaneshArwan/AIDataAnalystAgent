@@ -1,41 +1,43 @@
 # Analytics Engine
 
-[![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
 [![Drizzle ORM](https://img.shields.io/badge/Drizzle-ORM-green)](https://orm.drizzle.team/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-06B6D4?logo=tailwindcss)](https://tailwindcss.com/)
 
-A web interface for database querying and visualization using Next.js 15 and Drizzle ORM.
+A web interface for querying a PostgreSQL database and charting the results, built with Next.js 16 and Drizzle ORM.
 
-## Live Demo
+## Live demo
 
-Live Deployment: [ai-data-analyst-agent-fawn.vercel.app](https://ai-data-analyst-agent-fawn.vercel.app/)
+Live deployment: [ai-data-analyst-agent-fawn.vercel.app](https://ai-data-analyst-agent-fawn.vercel.app/)
 
-![Live Demo](docs/media/demo.gif)
+![Walkthrough of the workspace and the configuration dialog](docs/media/demo.gif)
 
-[Watch full MP4 walkthrough](docs/media/demo.mp4)
+[Watch the MP4 walkthrough](docs/media/demo.mp4)
 
 ## Screenshots
 
-| Configuration Modal | Workspace View |
+| Configuration dialog | Dialog with the sidebar collapsed |
 | :---: | :---: |
-| ![Configuration Modal](docs/media/screenshot-desktop.png) | ![Workspace View](docs/media/screenshot-interactive.png) |
+| ![Configuration dialog with the history sidebar open](docs/media/screenshot-desktop.png) | ![Configuration dialog with the history sidebar collapsed](docs/media/screenshot-interactive.png) |
 
-## Tech Stack
+## Tech stack
 
-- **Frontend**: Next.js 15 (App Router), React
-- **Styling**: Tailwind CSS v4, Lucide React Icons
-- **Database Access**: Drizzle ORM, node-postgres (pg)
-- **Charting**: Recharts
-- **Testing**: Vitest
+| Layer | Technology |
+| :--- | :--- |
+| Frontend | Next.js 16 (App Router), React |
+| Styling | Tailwind CSS v4, Lucide React icons |
+| Database access | Drizzle ORM, node-postgres (`pg`) |
+| Charts | Recharts |
+| Testing | Vitest |
 
 ## Features
 
-- **Provider Configuration**: Interface for inputting API keys and selecting processing providers.
-- **Database Connection**: Accepts PostgreSQL or Supabase URI strings.
-- **Data Visualization**: Renders Recharts (Bar, Area, Pie) from tabular query results.
-- **Caching**: Stores previous queries locally.
+- A dialog for entering API keys and choosing the processing provider.
+- A connection field that accepts PostgreSQL or Supabase URI strings.
+- Bar, area, and pie charts built from tabular query results.
+- Local storage of previous queries.
 
-## Workflow Architecture
+## Workflow
 
 ```mermaid
 graph TD
@@ -48,7 +50,7 @@ graph TD
     F --> G[Final Output & Charts]
 ```
 
-## Directory Structure
+## Directory structure
 
 ```text
 /
@@ -67,12 +69,12 @@ graph TD
 
 ## Security
 
-- **Transactions**: Executes SQL within a `SET TRANSACTION READ ONLY` block.
-- **Regex Filtering**: Blocks `INSERT`, `UPDATE`, `DELETE`, `DROP`, `TRUNCATE`, `ALTER`.
-- **Row Limits**: Appends `LIMIT 1000` to queries.
-- **Storage**: API keys and connection strings are kept in browser `localStorage`.
+- SQL runs inside a `SET TRANSACTION READ ONLY` block.
+- A regex filter blocks `INSERT`, `UPDATE`, `DELETE`, `DROP`, `TRUNCATE`, and `ALTER`.
+- Every query gets `LIMIT 1000` appended.
+- API keys and connection strings are stored in the browser's `localStorage`.
 
-## Getting Started
+## Getting started
 
 ```bash
 git clone https://github.com/GaneshArwan/AIDataAnalystAgent.git
