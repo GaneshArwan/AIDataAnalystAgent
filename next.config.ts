@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig = {
+  serverExternalPackages: ["langsmith", "@langchain/core", "@langchain/langgraph"],
   async headers() {
     return [
       {
