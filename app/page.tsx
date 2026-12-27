@@ -37,14 +37,15 @@ export default function Home() {
   // Load settings and history on mount
   useEffect(() => {
     const savedProvider = localStorage.getItem('byok_provider');
-    const savedApiKey = localStorage.getItem('byok_api_key');
     const savedModel = localStorage.getItem('byok_model');
     const savedBaseUrl = localStorage.getItem('byok_base_url');
-    const savedDbUrl = localStorage.getItem('byok_db_url');
     const savedHistory = localStorage.getItem('exploration_history');
+
+    // Purge any legacy plaintext credentials stored in localStorage
+    localStorage.removeItem('byok_api_key');
+    localStorage.removeItem('byok_db_url');
     
     if (savedProvider) setProvider(savedProvider);
-    if (savedApiKey) setApiKey(savedApiKey);
     if (savedModel) setModel(savedModel);
     if (savedBaseUrl) setBaseUrl(savedBaseUrl);
     if (savedHistory) {
@@ -55,13 +56,8 @@ export default function Home() {
       }
     }
     
-    if (savedDbUrl) {
-      setDbUrl(savedDbUrl);
-      checkDbHealth(savedDbUrl);
-    } else {
-      setDbStatus('missing_env');
-      setShowSettings(true); // Prompt user to setup DB on first load
-    }
+    setDbStatus('missing_env');
+    setShowSettings(true); // Prompt user to setup DB on first load
   }, []);
 
   const checkDbHealth = (currentDbUrl: string) => {
@@ -82,10 +78,8 @@ export default function Home() {
 
   const saveSettings = () => {
     localStorage.setItem('byok_provider', provider);
-    localStorage.setItem('byok_api_key', apiKey);
     localStorage.setItem('byok_model', model);
     localStorage.setItem('byok_base_url', baseUrl);
-    localStorage.setItem('byok_db_url', dbUrl);
     setShowSettings(false);
     checkDbHealth(dbUrl);
   };
